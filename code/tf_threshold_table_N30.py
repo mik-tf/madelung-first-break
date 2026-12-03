@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""paper 3: double-precision TF threshold table for N <= 30, T8, T9, path onset (T10), X2, X3.
+"""Double-precision TF threshold table for N <= 30 (Proposition D), with the path onset (Proposition F).
 
 Reuses tf_threshold_table.py by import (its committed behaviour is not changed; its main() is not called).
 Same method: bracket at S = 200 by node count, then integrate to S = 1e6 on the ladder 1e3..1e6, Chebyshev root of b(G).
@@ -8,8 +8,8 @@ root with the committed +-3e-3 bracket so the final root has the committed accur
 Stages (one process at a time, nice 19, OMP_NUM_THREADS=1):
   python3 tf_threshold_table_N30.py table [NMAX=30]   -> tf_threshold_table_N30.csv
   python3 tf_threshold_table_N30.py table 30 0        -> patch mode: recompute l = 0 only (see sign_brackets)
-  python3 tf_threshold_table_N30.py tests             -> T8, T9, X2 (with WKB), X3 from the CSV
-  python3 tf_threshold_table_N30.py path [NMAX=17]    -> T10 onsets eps*_N along w(1+eps g_TF)
+  python3 tf_threshold_table_N30.py tests             -> the table checks (with WKB) from the CSV
+  python3 tf_threshold_table_N30.py path [NMAX=17]    -> path onsets eps*_N along w(1+eps g_TF)
 """
 import os, sys, csv, math, time
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -132,8 +132,8 @@ def tests():
         print(f"{N} {lmax(N)} {s[N]:.6f} {gap:+.6f}")
     # T8
     bad = [m for m in range(1, NM // 2 + 1) if 2 * m + 2 <= NM and not s[2 * m + 1] > s[2 * m + 2]]
-    print("T8", "PASS" if not bad else f"FAIL at {bad}", "pairs checked", len([m for m in range(1, NM//2+1) if 2*m+2 <= NM]))
-    # P4 rule
+    print("pair-order", "PASS" if not bad else f"FAIL at {bad}", "pairs checked", len([m for m in range(1, NM//2+1) if 2*m+2 <= NM]))
+    # largest-gap rule
     def p4(N):
         grp = lambda M: sorted((G[(M, l)], l) for l in range(lmax(M) + 1))
         first_N, first_N1 = grp(N)[0][0], grp(N + 1)[0][0]
@@ -143,20 +143,20 @@ def tests():
     P = {}
     for N in range(2, NM):
         P[N] = p4(N)
-    print("P4: N, largest gap, after l (0=ns, 1=np)")
+    print("largest-gap table: N, largest gap, after l (0=ns, 1=np)")
     for N in P: print(f"  {N}: {P[N][0][0]:.4f} after l={P[N][0][1]}")
     t9 = all(P[N][0][1] == 0 for N in range(2, 8)) and P[8][0][1] == 1
-    print("T9", "PASS" if t9 else "FAIL")
-    # X3
+    print("gap-position", "PASS" if t9 else "FAIL")
+    # overlap check
     x3a = all(P[N][0][1] == 1 for N in (8, 9, 10))
     ov = {N: min(G[(N + 1, l)] for l in range(lmax(N + 1) + 1)) < G[(N, 0)] for N in range(11, NM)}
     x3b = all(ov.values())
     kill = any(P[N][0][1] != 1 for N in (9, 10))
-    print("X3 largest gap after np for N=8,9,10:", x3a, "; overlap for every N=11..%d:" % (NM - 1), x3b,
+    print("overlap: largest gap after np for N=8,9,10:", x3a, "; overlap for every N=11..%d:" % (NM - 1), x3b,
           [N for N in ov if not ov[N]])
-    print("X3", "KILLED" if kill else ("PASS" if (x3a and x3b) else "FAIL (not killed)"))
-    print("P4 N=11..16 largest gap after l:", [(N, P[N][0][1]) for N in range(11, 17)])
-    # X2
+    print("overlap", "KILLED" if kill else ("PASS" if (x3a and x3b) else "FAIL (not killed)"))
+    print("largest gap after l, N=11..16:", [(N, P[N][0][1]) for N in range(11, 17)])
+    # parity-alternation check
     wk = wkb(G)
     sw = {N: wk[(N, 0)] / wk[(N, lmax(N))] - 1 for N in range(3, NM + 1)}
     pairs = list(range(3, NM, 2))          # lower odd index N' of pair (N', N'+1)
@@ -176,7 +176,7 @@ def tests():
     print(f"A_10={A10:.6f} A_20={A20:.6f} A_30={A30:.6f}  A30/A10={A30/A10:.3f} A30/A20={A30/A20:.3f}  wkb A_30={Aw30:.6f}")
     print(f"endpoint: sign {sign_ok}, size within 30% (N>=10) {size_ok}, A30<0.7A10 {c3}  -> {'PASS' if endpoint else 'FAIL'}")
     print(f"kelvin: A30>0.9A20 {A30 > 0.9 * A20}, wkb amplitude < half data at the top pairs {all(Aw[p] < 0.5 * A[p] for p in pairs if p >= NM - 3)} -> {'PASS' if kelvin else 'FAIL'}")
-    print("X2", "endpoint PASS" if endpoint else ("Kelvin PASS" if kelvin else "KILLED both (neither)"))
+    print("parity-alternation", "endpoint PASS" if endpoint else ("Kelvin PASS" if kelvin else "KILLED both (neither)"))
 
 
 def wkb(G):
@@ -301,7 +301,7 @@ def _path_finish(NMAX, grid, Z):
         else: print(f"  N={N}: {r[0]:.6f}  {N*r[0]:.4f}")
     ok_small = all(res[N][0] is None for N in range(3, 11))
     ok_big = all(res[N][0] is not None and res[N][0] < 1 for N in range(11, min(17, NMAX)))
-    print("T10", "PASS" if (ok_small and ok_big) else f"FAIL (N<=10 clean: {ok_small}, N=11..16 onset<1: {ok_big})")
+    print("path-onset", "PASS" if (ok_small and ok_big) else f"FAIL (N<=10 clean: {ok_small}, N=11..16 onset<1: {ok_big})")
 
 
 if __name__ == "__main__":

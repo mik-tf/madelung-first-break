@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""X4 of paper 3: is N* s_inf common across three fields of the path family w(1+eps g_TF)?
-Pass rule (fixed before any run, read from the paper, X4): for eps = 0.25, 0.5, 1 the products P(eps) = N*(eps) s_inf(eps)
+"""Is N* s_inf common across three fields of the path family w(1+eps g_TF)?
+Pass rule (fixed before any run, read from the paper): for eps = 0.25, 0.5, 1 the products P(eps) = N*(eps) s_inf(eps)
 are each within 15 percent of one common constant (taken as their mean). Kill: (max-min)/mean above 40 percent.
 Fields, radial equation, nearest Tietz field and Numerov shooting are those of tf_path_check.py (sigma = ln(s)/2):
    y'' = (kap^2 - 2 Z W(sigma, eps)) y,  kap = 2l+1,  W = (1-eps) WT + eps WF.

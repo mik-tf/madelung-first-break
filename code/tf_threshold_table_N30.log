@@ -28,8 +28,8 @@ N lmax s_N gap_to_next
 28 13 0.226507 -0.128672
 29 14 0.230337 -0.129162
 30 14 0.228156 +nan
-T8 PASS pairs checked 14
-P4: N, largest gap, after l (0=ns, 1=np)
+pair-order PASS pairs checked 14
+largest-gap table: N, largest gap, after l (0=ns, 1=np)
   2: 0.8743 after l=0
   3: 0.5448 after l=0
   4: 0.3251 after l=0
@@ -58,10 +58,10 @@ P4: N, largest gap, after l (0=ns, 1=np)
   27: 0.0147 after l=7
   28: 0.0113 after l=9
   29: 0.0106 after l=8
-T9 PASS
-X3 largest gap after np for N=8,9,10: True ; overlap for every N=11..29: True []
-X3 PASS
-P4 N=11..16 largest gap after l: [(11, 1), (12, 2), (13, 2), (14, 2), (15, 3), (16, 3)]
+gap-position PASS
+overlap: largest gap after np for N=8,9,10: True ; overlap for every N=11..29: True []
+overlap PASS
+largest gap after l, N=11..16: [(11, 1), (12, 2), (13, 2), (14, 2), (15, 3), (16, 3)]
 pair (N',N'+1): A_data, A_wkb, ratio
   3,4: 0.000446 0.003951 8.862
   5,6: 0.003322 0.004874 1.467
@@ -81,4 +81,4 @@ wkb vs table relative threshold error (max, median): 0.13040066632176317 0.00068
 A_10=0.004003 A_20=0.002927 A_30=0.002181  A30/A10=0.545 A30/A20=0.745  wkb A_30=0.002211
 endpoint: sign True, size within 30% (N>=10) True, A30<0.7A10 True  -> PASS
 kelvin: A30>0.9A20 False, wkb amplitude < half data at the top pairs False -> FAIL
-X2 endpoint PASS
+parity-alternation endpoint PASS

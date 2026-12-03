@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""paper 3: semiclassical threshold curve zeta(t), the limit s_inf, the 1/N law, the gap law,
+"""Semiclassical threshold curve zeta(t), the limit s_inf, the 1/N law, the gap law,
 and the link to the kappa of Bjerg-Fournais-Hearnshaw-Solovej (arXiv:2506.14227).  Light: about a minute.
 
-Model (paper 3, eq. 2.1): u'' = [l(l+1)/s^2 - G phi(s)/s] u at energy zero, phi = TF function.
+Model (eq. 2.1 of this paper): u'' = [l(l+1)/s^2 - G phi(s)/s] u at energy zero, phi = TF function.
 Langer form in x = ln s, u = sqrt(s) y:  y'' = [lam^2 - G f(x)] y,  f = s phi(s),  lam = l + 1/2.
 Bohr-Sommerfeld at threshold:  sqrt(G) K(lam/sqrt(G)) = n_r + 1/2 = N + 1/2 - 2 lam,
   K(mu) = (1/pi) int (f - mu^2)_+^(1/2) dx.
@@ -134,7 +134,7 @@ for N in range(3, NM + 1):
 print("WKB s_N far out:", " ".join(f"{N}:{sw[N]:.5f}" for N in (40, 41, 60, 61, 100, 101, 200, 201, 400, 401)))
 print("WKB N*(s_N > gap_N, first):", min(N for N in gw if sw[N] > gw[N]), " data N*:", min(N for N in gam if s[N] > gam[N]))
 
-# ---- T7: Richardson (fixed before the comparison): least squares s_inf + c1/N + c2/N^2 per parity, 10 <= N <= 30
+# ---- Richardson (fixed before the comparison): least squares s_inf + c1/N + c2/N^2 per parity, 10 <= N <= 30
 def fit(Ns, vals, k=2, logterm=False):
     cols = [np.ones(len(Ns))] + [np.array(Ns, float) ** -j for j in range(1, k + 1)]
     if logterm:
@@ -166,7 +166,7 @@ def rich3(n1, n2, n3):
 r_e, r_o = rich3(10, 20, 30), rich3(9, 19, 29)
 print(f"three-point Richardson: even (10,20,30) {r_e:.5f}, odd (9,19,29) {r_o:.5f}, mean {(r_e+r_o)/2:.5f}")
 prim = rows[0][3]
-print(f"T7: s_inf(WKB)={s_inf:.5f} vs primary Richardson {prim:.5f}: ratio-1 = {s_inf/prim-1:+.4f} -> {'PASS' if abs(s_inf/prim-1) <= 0.05 else 'FAIL'}")
+print(f"Richardson check: s_inf(WKB)={s_inf:.5f} vs primary Richardson {prim:.5f}: ratio-1 = {s_inf/prim-1:+.4f} -> {'PASS' if abs(s_inf/prim-1) <= 0.05 else 'FAIL'}")
 
 # ---- residuals of the zero-parameter 1/N law and of a two-parameter fit with fixed s_inf
 print("\nzero-parameter law s_inf + c/N: residual data - law (N, odd/even):")

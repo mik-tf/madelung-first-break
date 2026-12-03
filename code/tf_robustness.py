@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Robustness of the paper 3 orderings to corrected one-body fields (robustness-paper3.md; F2, F3 of review-paper3-r3.md).
+"""Robustness of the orderings in the paper to corrected one-body fields.
 
 Problem: u'' = [l(l+1)/s^2 - W(s)/s - eps] u, scaled units of the paper, G = 2 b Z = C_G Z^(2/3), tail t = 2 b = C_G Z^(-1/3),
 C_G = 2 * 0.8853 (same constant as the committed table: Z(8g) = 317.4 from G = 82.389).
@@ -8,7 +8,7 @@ Engine: u = sqrt(s) f, x = ln s, f'' = [(l+1/2)^2 - W s - eps s^2] f, Numerov wi
 parameter sets (l, Z, eps); counting sign changes of f gives the number of eigenvalues below eps (Sturm), and eigenvalues
 are found by vectorised bisection.  Double precision; phi from tf_accurate (the same 60 digit TF function as the paper).
 Modes:  python3 tf_robustness.py check | aufbau [Zmax] | cross
-Output: tf_robustness.log (written by the caller, tee).  Cached phi grid: tf_robustness_phi.npy (derived data, optional).
+Output: tf_robustness_aufbau.log (written by the caller, tee).  Cached phi grid: tf_robustness_phi.npy (derived data, optional).
 """
 import os, sys, time, json
 os.environ.setdefault("OMP_NUM_THREADS", "1")

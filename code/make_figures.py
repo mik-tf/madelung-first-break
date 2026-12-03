@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figures of paper 3 (first break of the Madelung order in the Thomas-Fermi atom): fig1..fig4, PDF and PNG (200 dpi) in out/.
+"""Figures of this paper (first break of the Madelung order in the Thomas-Fermi atom): fig1..fig4, PDF and PNG (200 dpi) in out/.
 
 Figure to data (all in code/):
   fig1  thresholds G(n,l) against n+l, N <= 30, and the gap between groups    tf_threshold_table_N30.csv

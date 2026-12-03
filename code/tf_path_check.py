@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paper 2: non-perturbative path from the nearest Tietz field to the TF field.
+"""Path check of [Per26b]: non-perturbative path from the nearest Tietz field to the TF field.
 
 Pass line fixed in advance and not changed here: for every N, 3 <= N <= 12, every l with
 l+1 <= floor((N-1)/2) and every grid eps in (0, 1]: Z_(N,l+1)(eps) < Z_(N,l)(eps), smallest relative gap
@@ -7,7 +7,7 @@ l+1 <= floor((N-1)/2) and every grid eps in (0, 1]: Z_(N,l+1)(eps) < Z_(N,l)(eps
 
 Setup. Weight family w (1 + eps g_TF) = (1-eps) A T(s) + eps phi_TF(s), times s, T = (1+a s)^-2, (a, A) the nearest
 Tietz field in the weighted L2 norm (recomputed here as in tietz_extremal.py). Radial equation in
-sigma = ln(s)/2 (Poschl-Teller variable, as review_tiebreak_check.py part 4):
+sigma = ln(s)/2 (Poschl-Teller variable, as tiebreak_crosscheck.py part 4):
    y'' = (kap^2 - 2 Z W(sigma, eps)) y,  kap = 2l+1,  W = (4a/A) s [ (1-eps) A T + eps phi_TF ],  s = e^(2 sigma).
 At eps = 0, W = sech^2(sigma - sigma0), Z_(N,l) = N(N+1)/2. Z_(N,l) = the (N-2l)-th zero-energy coupling in sector l
 (radial quantum number n-l-1 = N-2l-1). Solved by two-sided shooting with the 4th order Numerov scheme,
@@ -190,7 +190,7 @@ for N in range(1, NMAX + 1):
     items = sorted(((Zs[1.0][(N, l)][0], l) for l in range(0, (N - 1) // 2 + 1)))
     print(f"  N={N}: " + "  ".join(f"l={l} (Z={z:.5f})" for z, l in items))
 if fail is None:
-    print("P8 PASS")
+    print("no-crossing PASS")
 else:
-    print(f"P8 FAIL: first (N, l, eps) = ({fail[0]}, {fail[1]}, {fail[2]:.4f}), relative gap {fail[3]:.3e}")
+    print(f"no-crossing FAIL: first (N, l, eps) = ({fail[0]}, {fail[1]}, {fail[2]:.4f}), relative gap {fail[3]:.3e}")
 print(f"total time {time.time()-t0:.0f}s")

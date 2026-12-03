@@ -7,11 +7,12 @@ authors:
     given-names: Michaël
     orcid: "https://orcid.org/0009-0003-0017-7658"
     affiliation: "Independent researcher"
-version: "1.1.1"
+version: "1.1.2"
 doi: "10.5281/zenodo.24542256"
-date-released: "2026-11-27"
+date-released: "2026-12-03"
 license: CC-BY-4.0
 repository-code: "https://github.com/mik-tf/madelung-first-break"
+abstract: "In the Thomas-Fermi model of a heavy atom, we prove with interval arithmetic that the subshells with n+l up to 10 start to fill in exactly the Madelung order. The first break is a single swap, 7h before 11s, near Z = 310, and it holds in the model only, not for real atoms. Version 1.1.2 corrects four statements of version 1.1.1; see the Version history."
 keywords:
   - Madelung rule
   - Thomas-Fermi equation

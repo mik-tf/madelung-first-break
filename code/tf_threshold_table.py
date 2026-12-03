@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TF threshold table (paper 3).
+"""TF threshold table.
 
 For u'' = [l(l+1)/s^2 - G phi(s)/s] u, regular start, find the thresholds G(n,l), N = n+l <= 16,
 l <= floor((N-1)/2).  Method notes (what is actually done):

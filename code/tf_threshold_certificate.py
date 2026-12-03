@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paper 3: interval certificate that the Thomas-Fermi zero-energy thresholds G(n,l)
+"""Interval certificate that the Thomas-Fermi zero-energy thresholds G(n,l)
 come in Madelung order for N = n + l <= NMAX (method and lemmas in the paper).
 
 

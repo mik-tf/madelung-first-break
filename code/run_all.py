@@ -41,7 +41,7 @@ rows.append(("T2  figure layout check (no text over text, lines, arrows, patches
 rc, out = run("tf_threshold_table_N30.py", "tests")
 # the script's Kelvin-parity line reports FAIL by design (the alternation is an endpoint effect, see the paper)
 rows.append(("T3  table N <= 30: Madelung order in the pairs, largest gaps, overlap for every N = 11..29, endpoint effect",
-             rc == 0 and all(k in out for k in ("T8 PASS", "T9 PASS", "X3 PASS", "X2 endpoint PASS"))))
+             rc == 0 and all(k in out for k in ("pair-order PASS", "gap-position PASS", "overlap PASS", "parity-alternation endpoint PASS"))))
 
 rc, out = run("tf_wkb.py")
 rows.append(("T4  Bohr-Sommerfeld limit s_inf = 0.25209 and the 1/N law against the table",
@@ -65,7 +65,7 @@ if "--table" in flags:
     rows.append(("L3  threshold table rebuilt, N <= 30", rc == 0))
 if "--path" in flags:
     rc, out = run("tf_threshold_table_N30.py", "path", "17")
-    rows.append(("L4  path onsets along (1-eps) A T + eps phi_TF, N <= 17", rc == 0 and "T10 PASS" in out))
+    rows.append(("L4  path onsets along (1-eps) A T + eps phi_TF, N <= 17", rc == 0 and "path-onset PASS" in out))
 if "--robustness" in flags:
     rc, out = run("tf_robustness.py", "aufbau", "330")
     rows.append(("R1  robustness of the orderings to corrected fields (see Remark I)", rc == 0))

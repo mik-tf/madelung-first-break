@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paper 2 certificate: rigorous interval check of D_(N,l) > 0 for the
+"""Certificate of [Per26b]: rigorous interval check of D_(N,l) > 0 for the
 Thomas-Fermi weakening h_TF, every consecutive pair l, l+1 in every group N <= NMAX.
 
 Pass lines were fixed in advance and are not changed here: every certified lower bound of D_(N,l) is
@@ -14,7 +14,7 @@ rounding. Rigorous ingredients:
     by the quadratic criterion below) and B_hi such that its solution turns up (u > 0 certified). Then
     phi_lo < phi* < phi_hi and phi_lo' < phi*' < phi_hi' pointwise on the whole certified range
     (d = phi_hi - phi*: d'' = (phi_hi^1.5 - phi*^1.5)/sqrt(x) > 0 while d > 0, d(0) = 0, d'(0) > 0).
- 2. Weakening. x = |c| in [0,1], rho = (1 - x)/(1 + x) (paper 1 orientation: nucleus at c = +1, rho = r/R),
+ 2. Weakening. x = |c| in [0,1], rho = (1 - x)/(1 + x) (orientation of [Per26a]: nucleus at c = +1, rho = r/R),
     g(rho) = phi(rho/a) (1 + rho)^2 / A - 1, Kelvin-even h(x) = -(g(rho) + g(1/rho))/2 = 1 - G(rho),
     G = (1 + rho)^2 (P + Q)/(2A), P = phi(rho/a), Q = phi(1/(a rho))/rho^2. (a, A) = (0.536795, 1.012783).
     The code sign (nucleus at c = -1) never enters: h depends on |c| only.
@@ -366,7 +366,7 @@ def certify(W, groups, u0s, grid_ratio=1.01, sub=4, log=print):
     rmax = rmax / (2 - rmax)
     Plo = 1 + iv.mpf(B_STAR - DELTA) * rmax / a_TIETZ
     Gmin = (1 / (2 * A_TIETZ)) * Plo
-    # uses phi_TF <= min(1, 144 xi^-3) on the far side: see the proof in paper 2, Appendix A.5
+    # uses phi_TF <= min(1, 144 xi^-3) on the far side: see the proof in [Per26b], Appendix A.5
     Gmax = ((1 + rmax) ** 2 / (2 * A_TIETZ)) * (1 + 144 * a_TIETZ ** 3 * rmax)
     hlo, hhi = lo(1 - Gmax), up(1 - Gmin)
     # h0 is a point; w is rounded up so that [h0 - w, h0 + w] contains [hlo, hhi] exactly

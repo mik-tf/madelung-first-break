@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paper 3: certify the first group overlap N* = 11 of the TF zero-energy thresholds.
+"""Certify the first group overlap N* = 11 of the TF zero-energy thresholds.
 Imports tf_threshold_certificate (not modified).  .
 Pass line: (a) within every group 9 <= N <= 12 the levels are in Madelung order (disjoint brackets);
 (b) for every N <= 10 the highest level of group N lies below the lowest level of group N+1;

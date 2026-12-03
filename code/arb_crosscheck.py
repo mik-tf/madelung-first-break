@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paper 3, rigour upgrade (T5/W6): independent cross-check of the bracket-end sign certificates with python-flint (Arb).
+"""Rigour upgrade of this paper: independent cross-check of the bracket-end sign certificates with python-flint (Arb).
 
 Independent of the mpmath code (tf_certificate.py, tf_threshold_certificate.py are NOT imported): own Taylor method with
 arb balls (validated remainders from the (N+1)-th Taylor coefficient on an a priori Picard box), own start data at
