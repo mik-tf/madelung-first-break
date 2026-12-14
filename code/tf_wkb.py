@@ -8,7 +8,7 @@ Bohr-Sommerfeld at threshold:  sqrt(G) K(lam/sqrt(G)) = n_r + 1/2 = N + 1/2 - 2 
   K(mu) = (1/pi) int (f - mu^2)_+^(1/2) dx.
 Leading order, G = N^2 zeta(t), t = lam/N:  sqrt(zeta) K(t/sqrt(zeta)) = 1 - 2t.
   zeta(0) = 1/K(0)^2, zeta(1/2) = 1/(4 f_max), s_inf = 4 f_max / K(0)^2 - 1.
-1/N law (derived in the paper):  s_N = s_inf + c_odd/N (N odd), s_inf + c_even/N (N even), + O(N^-2 log N),
+1/N law (derived in the paper):  s_N = s_inf + c_odd/N (N odd), s_inf + c_even/N (N even), + o(1/N) (order N^(-1-sigma), sigma=(sqrt73-7)/2; paper Remark E2.1),
   c_odd = (1+s_inf)(1/2 - beta), c_even = (1+s_inf)(5/2 - 3 beta), beta = sqrt(2 a / f_max), a = -f''(x_max).
 BFHS25: kappa(lam) = (1/pi) int (Phi_1(r) - lam^2/r^2)_+^(1/2) dr = c K(lam/c), c = (3 pi/4)^(1/3) = sqrt(2 b).
 

@@ -242,14 +242,16 @@ def build(ratio):
     t0 = time.time()
     lo = TF(Bc - d, mode_lo, ratio); hi = TF(Bc + d, mode_hi, ratio)
     ok_sand = (lo.result == "hits_zero" and hi.result == "turns_up")
-    print("sandwich (Arb): B*-1e-35 %s at t=%.1f, B*+1e-35 %s at t=%.1f  %s (%.0fs)" % (
-        lo.result, getattr(lo, "tend", -1), hi.result, getattr(hi, "tend", -1), ok_sand, time.time() - t0), flush=True)
+    print("sandwich (Arb): B*-1e-35 %s at t=%.1f, B*+1e-35 %s at t=%.1f  %s" % (
+        lo.result, getattr(lo, "tend", -1), hi.result, getattr(hi, "tend", -1), ok_sand), flush=True)
+    tlog("sandwich time %.0fs" % (time.time() - t0))
     tf = TF(Bball, lambda y, u, t: None, ratio, tmax=300)
     yS = tf.y_at(arb(T_S))
     psi = arb(144) / arb(T_S) ** 6
     tail_ok = bool(yS.upper() < psi)
-    print("TF ball enclosure to t=%.0f (result %s); tail hypothesis y(70) < 144/70^6: %s  (y(70) %s, y/psi %s)  (%.0fs)" % (
-        float(tf.steps[-1]["tc"].mid()), tf.result, tail_ok, yS.str(8), (yS / psi).str(8), time.time() - t0), flush=True)
+    print("TF ball enclosure to t=%.0f (result %s); tail hypothesis y(70) < 144/70^6: %s  (y(70) %s, y/psi %s)" % (
+        float(tf.steps[-1]["tc"].mid()), tf.result, tail_ok, yS.str(8), (yS / psi).str(8)), flush=True)
+    tlog("TF ball time %.0fs" % (time.time() - t0))
     return tf, ok_sand and tail_ok
 
 
@@ -272,10 +274,15 @@ def level(tf, n, l, Gnum_str, expected):
     exp_hi, exp_lo, e_chi, e_clo = expected
     agree = (sign_hi == +1) == exp_hi and (sign_lo == -1) == exp_lo and clo == e_clo
     print("level n=%d l=%d k=%d G_num %s | upper end: %d zeros reached at t<=%s sign %+d (mpmath hi_ok %s) | lower end: "
-          "%d zeros (mpmath c_lo %d), sign(a_S) ok %s, w>g %s, sign %+d (mpmath lo_ok %s) | AGREE %s  %.0fs" % (
+          "%d zeros (mpmath c_lo %d), sign(a_S) ok %s, w>g %s, sign %+d (mpmath lo_ok %s) | AGREE %s" % (
               n, l, k, Gnum_str[:12], k + 1, None if tnode is None else "%.1f" % tnode, sign_hi, exp_hi, clo, e_clo,
-              ok_sign, ok_w, sign_lo, exp_lo, agree, time.time() - t0), flush=True)
+              ok_sign, ok_w, sign_lo, exp_lo, agree), flush=True)
+    tlog("level %d %d time %.0fs" % (n, l, time.time() - t0))
     return agree and sign_hi == 1 and sign_lo == -1
+
+
+def tlog(msg):
+    print(msg, file=sys.stderr, flush=True)  # wall-clock timings go to stderr, not the archived stdout
 
 
 def main():
@@ -308,8 +315,9 @@ def main():
         if not done:
             res.append(False)
     allok = ok_base and all(res)
-    print("ARB CROSS-CHECK", "PASS" if allok else "FAIL", "levels %d/%d agree, sandwich+tail %s, total time %.0fs" % (
-        sum(res), len(res), ok_base, time.time() - t00))
+    print("ARB CROSS-CHECK", "PASS" if allok else "FAIL", "levels %d/%d agree, sandwich+tail %s" % (
+        sum(res), len(res), ok_base), flush=True)
+    tlog("total time %.0fs" % (time.time() - t00))
 
 
 if __name__ == "__main__":

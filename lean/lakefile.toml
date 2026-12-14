@@ -1,0 +1,5 @@
+name = "MadelungBreak"
+defaultTargets = ["MadelungBreak"]
+
+[[lean_lib]]
+name = "MadelungBreak"

@@ -303,6 +303,10 @@ def certify_level(sol_lo, sol_hi, n, l, Gnum, delta, rep):
     return out
 
 
+def tlog(msg):
+    print(msg, file=sys.stderr, flush=True)  # wall-clock timings go to stderr, not the archived stdout
+
+
 def main():
     NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 4
     delta = sys.argv[2] if len(sys.argv) > 2 else '1e-3'
@@ -315,8 +319,8 @@ def main():
     t00 = time.time()
     print('NMAX', NMAX, 'delta', delta, 'levels', len(rows), flush=True)
     sol_lo, sol_hi = make_sandwich()
-    print('sandwich: lo', sol_lo.result, 'hi', sol_hi.result, 'steps', len(sol_lo.steps), len(sol_hi.steps),
-          'time %.0fs' % (time.time() - t00), flush=True)
+    print('sandwich: lo', sol_lo.result, 'hi', sol_hi.result, 'steps', len(sol_lo.steps), len(sol_hi.steps), flush=True)
+    tlog('sandwich time %.0fs' % (time.time() - t00))
     assert sol_lo.result == 'hits_zero' and sol_hi.result == 'turns_up'
     # tail lemma hypothesis: phi_hi(S) <= 144 / S^3 at S = T_S^2 (t = T_S):  y_hi(t) <= 144 / t^6
     def y_at(sol, tt):
@@ -341,7 +345,8 @@ def main():
         print(o['N'], n, l, 'G_num %s' % mp.nstr(o['G_num'], 10), 'hi_ok', o.get('hi_ok'), 'lo_ok', o.get('lo_ok'),
               'node_s<=%s' % (None if o.get('node_s_upper') is None else '%.0f' % o['node_s_upper']),
               'c_hi', o.get('c_hi'), 'c_lo', o.get('c_lo'), 'w_hi', o.get('w_hi_S'), 'g', o.get('g'),
-              o.get('err', ''), '%.0fs' % o['time'], flush=True)
+              o.get('err', ''), flush=True)
+        tlog('level %d %d time %.0fs' % (n, l, o['time']))
     # verdict: Madelung order = (N, n) lexicographic = rows order of the csv; brackets disjoint and ordered
     allok = tail_ok and all(o['hi_ok'] and o['lo_ok'] for o in res)
     order_ok = allok
@@ -351,7 +356,8 @@ def main():
                 order_ok = False
                 print('ORDER FAIL', a['n'], a['l'], b['n'], b['l'])
     print('brackets valid for all levels:', allok, ' disjoint and Madelung ordered:', order_ok)
-    print('VERDICT', 'PASS' if order_ok else 'FAIL', 'N <= %d' % NMAX, 'total time %.0fs' % (time.time() - t00))
+    print('VERDICT', 'PASS' if order_ok else 'FAIL', 'N <= %d' % NMAX, flush=True)
+    tlog('total time %.0fs' % (time.time() - t00))
 
 
 if __name__ == '__main__':

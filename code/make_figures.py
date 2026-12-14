@@ -288,7 +288,7 @@ def fig2():
     a.legend(loc="upper left", frameon=False, ncol=2, handletextpad=0.1, columnspacing=0.8)
     a.set_title("(a)", loc="left", fontsize=11.5)
     a.set_ylim(55, 108)
-    a.add_patch(plt.Rectangle((11.55, 80.4), 0.9, 3.0, fc="none", ec=GREY, lw=0.9, ls="--"))
+    a.add_patch(plt.Rectangle((10.55, 80.2), 1.9, 3.1, fc="none", ec=GREY, lw=0.9, ls="--"))
     # (b) zoom: levels with G between 80.5 and 83 : 7h, 11s, 8g (plus nothing else)
     zoom = [r for r in sel if 80.5 < r[3] < 83]
     zoom.sort(key=lambda r: r[3])

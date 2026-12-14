@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MadelungBreak.theoremA",
+    "MadelungBreak.theoremA_iff",
+    "MadelungBreak.L30_length",
+    "MadelungBreak.L30_complete",
+    "MadelungBreak.L30_nodup",
+    "MadelungBreak.L42_length",
+    "MadelungBreak.L42_complete",
+    "MadelungBreak.L42_nodup",
+    "MadelungBreak.theoremB1",
+    "MadelungBreak.theoremB3",
+    "MadelungBreak.theoremB4",
+    "MadelungBreak.tail_applies",
+    "MadelungBreak.tail_root",
+    "MadelungBreak.tail_nat"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

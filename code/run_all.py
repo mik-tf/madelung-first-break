@@ -4,7 +4,7 @@
 Default: the fast checks that need no long computation (about 2 minutes on one core), run on the data and logs
 shipped in code/. Opt-in heavy runs (each one process, one thread):
     --figures      rewrite figures/ with make_figures.py (seconds)
-    --certificate  tf_threshold_certificate.py 8 1e-3     (Madelung order of thresholds, N <= 8; about 8 minutes)
+    --certificate  tf_threshold_certificate.py 8 1e-3     (Madelung order of thresholds, N <= 8; about 40 minutes)
     --overlap      tf_overlap_certificate.py 12 1e-4      (overlap certificate, N <= 12; about 2 hours)
     --table        tf_threshold_table_N30.py table 30     (rebuilds tf_threshold_table_N30.csv; hours; overwrites it)
     --path         tf_threshold_table_N30.py path 17      (path onsets eps*_N, N <= 17; about 1 hour)

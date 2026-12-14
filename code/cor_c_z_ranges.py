@@ -6,14 +6,15 @@ Pass line: every N <= 12 level gets a Z interval; intervals of N<=8 from the two
 Z(7h) and Z(11s) match the quoted first break 309.01..312.86.
 Run: python3 cor_c_z_ranges.py
 """
-import re
+import os, re
 from mpmath import iv, mp
+HERE = os.path.dirname(os.path.abspath(__file__))  # logs are read beside this script, from any working directory
 iv.prec = 200
 mp.dps = 30
 LET = 'spdfghi'
 def load(fn, delta):
     out = {}
-    for ln in open(fn):
+    for ln in open(os.path.join(HERE, fn)):
         m = re.match(r'(\d+) (\d+) (\d+) G_num (\S+) hi_ok True lo_ok True', ln)
         if m:
             N, n, l = int(m[1]), int(m[2]), int(m[3])

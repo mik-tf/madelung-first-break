@@ -1,0 +1,21 @@
+LEANCHECKER_START 2026-12-13T00:28:09Z
+LEANCHECKER_COMMAND lake env leanchecker MadelungBreak
+  wall 3.20 s, max rss 1271140 kB
+LEANCHECKER_MODULE MadelungBreak RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungBreak.Basic
+  wall 1.04 s, max rss 449644 kB
+LEANCHECKER_MODULE MadelungBreak.Basic RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungBreak.Madelung
+  wall 3.04 s, max rss 481452 kB
+LEANCHECKER_MODULE MadelungBreak.Madelung RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungBreak.Main
+  wall 0.90 s, max rss 448432 kB
+LEANCHECKER_MODULE MadelungBreak.Main RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungBreak.Table
+  wall 0.91 s, max rss 449384 kB
+LEANCHECKER_MODULE MadelungBreak.Table RC=0
+LEANCHECKER_COMMAND lake env leanchecker MadelungBreak.Tail
+  wall 1.11 s, max rss 455820 kB
+LEANCHECKER_MODULE MadelungBreak.Tail RC=0
+LEANCHECKER_RC=0
+LEANCHECKER_END 2026-12-13T00:28:20Z

@@ -1,0 +1,77 @@
+COMPARATOR_HOST a build host
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+COMPARATOR_START 2026-12-13T00:28:20Z
+Resolving dependencies
+Building Challenge
+✔ [2/16] Built Challenge.MadelungBreak.Basic (841ms)
+✔ [4/16] Built Challenge.MadelungBreak.Table (549ms)
+⚠ [6/16] Built Challenge.MadelungBreak.Tail (505ms)
+warning: Challenge/MadelungBreak/Tail.lean:18:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Tail.lean:26:8: declaration uses `sorry`
+⚠ [8/16] Built Challenge.MadelungBreak.Madelung (2.2s)
+warning: Challenge/MadelungBreak/Madelung.lean:73:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Madelung.lean:98:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Madelung.lean:106:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Madelung.lean:109:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Madelung.lean:115:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Madelung.lean:123:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Madelung.lean:126:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Madelung.lean:139:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Madelung.lean:145:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Madelung.lean:166:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Madelung.lean:175:8: declaration uses `sorry`
+warning: Challenge/MadelungBreak/Madelung.lean:192:8: declaration uses `sorry`
+✔ [10/16] Built Challenge.MadelungBreak.Main (408ms)
+✔ [12/16] Built Challenge.MadelungBreak (383ms)
+✔ [14/16] Built Challenge (407ms)
+Build completed successfully (16 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MadelungBreak.theoremA, MadelungBreak.theoremA_iff, MadelungBreak.L30_length, MadelungBreak.L30_complete, MadelungBreak.L30_nodup, MadelungBreak.L42_length, MadelungBreak.L42_complete, MadelungBreak.L42_nodup, MadelungBreak.theoremB1, MadelungBreak.theoremB3, MadelungBreak.theoremB4, MadelungBreak.tail_applies, MadelungBreak.tail_root, MadelungBreak.tail_nat, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+ℹ [10/16] Replayed MadelungBreak.Main
+info: MadelungBreak/Main.lean:4:0: 'MadelungBreak.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:5:0: 'MadelungBreak.theoremA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:6:0: 'MadelungBreak.L30_length' does not depend on any axioms
+info: MadelungBreak/Main.lean:7:0: 'MadelungBreak.L30_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:8:0: 'MadelungBreak.L30_nodup' does not depend on any axioms
+info: MadelungBreak/Main.lean:9:0: 'MadelungBreak.L42_length' does not depend on any axioms
+info: MadelungBreak/Main.lean:10:0: 'MadelungBreak.L42_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:11:0: 'MadelungBreak.L42_nodup' does not depend on any axioms
+info: MadelungBreak/Main.lean:12:0: 'MadelungBreak.theoremB1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:13:0: 'MadelungBreak.theoremB3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:14:0: 'MadelungBreak.theoremB4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:15:0: 'MadelungBreak.tail_applies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:16:0: 'MadelungBreak.tail_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:17:0: 'MadelungBreak.tail_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [14/16] Built Solution (371ms)
+Build completed successfully (16 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, MadelungBreak.theoremA, MadelungBreak.theoremA_iff, MadelungBreak.L30_length, MadelungBreak.L30_complete, MadelungBreak.L30_nodup, MadelungBreak.L42_length, MadelungBreak.L42_complete, MadelungBreak.L42_nodup, MadelungBreak.theoremB1, MadelungBreak.theoremB3, MadelungBreak.theoremB4, MadelungBreak.tail_applies, MadelungBreak.tail_root, MadelungBreak.tail_nat, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+	Command being timed: "timeout 3600 nice -n 19 lake comparator --config comparator.json"
+	User time (seconds): 1.13
+	System time (seconds): 0.17
+	Percent of CPU this job got: 8%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:15.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 134268
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 10361
+	Voluntary context switches: 3792
+	Involuntary context switches: 16
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+COMPARATOR_RC=0
+COMPARATOR_END 2026-12-13T00:28:35Z

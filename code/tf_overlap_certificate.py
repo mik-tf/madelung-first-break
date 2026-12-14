@@ -16,6 +16,10 @@ import tf_threshold_certificate as T
 from tf_threshold_certificate import iv, Ambiguous, certify_level, make_sandwich, peval
 
 
+def tlog(msg):
+    print(msg, file=sys.stderr, flush=True)  # wall-clock timings go to stderr, not the archived stdout
+
+
 def main():
     NMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 12
     delta = sys.argv[2] if len(sys.argv) > 2 else '1e-4'
@@ -39,7 +43,8 @@ def main():
         return sols[ratio]
     sol_lo, sol_hi = get_sols(0.03)
     print('sandwich lo', sol_lo.result, 'tend %.1f' % sol_lo.tend, 'hi', sol_hi.result, 'tend %.1f' % sol_hi.tend,
-          'range s <= %.4g' % (min(sol_lo.tend, sol_hi.tend) ** 2), 'time %.0fs' % (time.time() - t00), flush=True)
+          'range s <= %.4g' % (min(sol_lo.tend, sol_hi.tend) ** 2), flush=True)
+    tlog('sandwich time %.0fs' % (time.time() - t00))
     assert sol_lo.result == 'hits_zero' and sol_hi.result == 'turns_up'
     def y_at(sol, tt):
         st = next(s for s in sol.steps if s['t0f'] <= tt < s['t0f'] + s['h'])
@@ -77,7 +82,8 @@ def main():
         ns = o.get('node_s_upper')
         print(o['N'], n, l, 'G_num', mp.nstr(o['G_num'], 10), 'hi_ok', o.get('hi_ok'), 'lo_ok', o.get('lo_ok'),
               'node_s<=%s' % (None if ns is None else '%.0f' % ns), 'c_hi', o.get('c_hi'), 'c_lo', o.get('c_lo'),
-              'w_hi', o.get('w_hi_S'), 'g', o.get('g'), o.get('err', ''), 'ratio', o.get('ratio'), '%.0fs' % o['time'], flush=True)
+              'w_hi', o.get('w_hi_S'), 'g', o.get('g'), o.get('err', ''), 'ratio', o.get('ratio'), flush=True)
+        tlog('level %d %d time %.0fs' % (n, l, o['time']))
         if (int(r['N']), l) == (12, 5) and (11, 0) in res and 'Glo' in res[(11, 0)] and 'Ghi' in res[(12, 5)]:
             a, b = res[(11, 0)], res[(12, 5)]
             ok = tail_ok and all(x['hi_ok'] and x['lo_ok'] for x in (a, b)) and b['Ghi'] < a['Glo']
@@ -115,7 +121,8 @@ def main():
         print('(d) margins: Glo(7i)/Ghi(8g) = %s, Glo(8h)/Ghi(8g) = %s' % (mp.nstr(res[(13, 6)]['Glo'] / res[(12, 4)]['Ghi'], 8), mp.nstr(res[(13, 5)]['Glo'] / res[(12, 4)]['Ghi'], 8)))
     print('all brackets valid:', valid)
     print('RESULT (a)', a_ok, '(b)', b_ok, '(c)', c_ok, '(d)', d_ok, 'VERDICT', 'PASS' if (a_ok and b_ok and c_ok and d_ok) else 'FAIL',
-          'N <= %d' % NMAX, 'delta', delta, 'total time %.0fs' % (time.time() - t00))
+          'N <= %d' % NMAX, 'delta', delta, flush=True)
+    tlog('total time %.0fs' % (time.time() - t00))
 
 
 if __name__ == '__main__':

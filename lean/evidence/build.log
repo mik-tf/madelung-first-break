@@ -1,0 +1,49 @@
+BUILD_HOST a build host
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BUILD_COMMAND lake build MadelungBreak
+BUILD_START 2026-12-13T00:28:05Z
+info: MadelungBreak: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [8/14] Built MadelungBreak.Madelung (3.0s)
+ℹ [10/14] Built MadelungBreak.Main (382ms)
+info: MadelungBreak/Main.lean:4:0: 'MadelungBreak.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:5:0: 'MadelungBreak.theoremA_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:6:0: 'MadelungBreak.L30_length' does not depend on any axioms
+info: MadelungBreak/Main.lean:7:0: 'MadelungBreak.L30_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:8:0: 'MadelungBreak.L30_nodup' does not depend on any axioms
+info: MadelungBreak/Main.lean:9:0: 'MadelungBreak.L42_length' does not depend on any axioms
+info: MadelungBreak/Main.lean:10:0: 'MadelungBreak.L42_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:11:0: 'MadelungBreak.L42_nodup' does not depend on any axioms
+info: MadelungBreak/Main.lean:12:0: 'MadelungBreak.theoremB1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:13:0: 'MadelungBreak.theoremB3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:14:0: 'MadelungBreak.theoremB4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:15:0: 'MadelungBreak.tail_applies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:16:0: 'MadelungBreak.tail_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MadelungBreak/Main.lean:17:0: 'MadelungBreak.tail_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [12/14] Built MadelungBreak (348ms)
+Build completed successfully (14 jobs).
+	Command being timed: "nice -n 19 lake build MadelungBreak"
+	User time (seconds): 4.58
+	System time (seconds): 0.58
+	Percent of CPU this job got: 132%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 579844
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 43757
+	Voluntary context switches: 6386
+	Involuntary context switches: 21
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 1912
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+BUILD_RC=0
+BUILD_END 2026-12-13T00:28:09Z
