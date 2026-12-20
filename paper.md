@@ -2,7 +2,7 @@
 title: "Where the $n+l$ rule breaks in the Thomas-Fermi atom: certified zero-energy thresholds, Madelung order through $n+l=10$, and the first overlap at $n+l=11$"
 description: "In the Thomas-Fermi model of a heavy atom, we prove with interval arithmetic that the subshells with n+l up to 10 start to fill in exactly the Madelung order. The first break is a single swap, 7h before 11s, near Z = 310, and it holds in the model only, not for real atoms."
 author: "Michaël Perreault"
-date: "2026-12-14"
+date: "2026-12-20"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -12,11 +12,13 @@ date_footer: "YYYY-MM-DD"
 header_title: "Where the n+l rule breaks in the Thomas-Fermi atom"
 ---
 
-**Abstract.** In the Demkov-Ostrovsky (Tietz [Tie55]) field the one-electron levels with equal $N=n+l$ reach zero energy together; our earlier papers [Per26a, Per26b] treat this model, and the second showed that a convex departure from it splits each group with lower $n$ first. Here we study the Thomas-Fermi (TF) field [Tho27, Fer27], whose chemical potential is zero, so that a level reaching zero energy is a subshell that starts to fill. Theorem A: the zero-energy thresholds of all 30 levels with $N\le10$ are in exactly the Madelung order. Theorem B: the first break is a single transposition, $7h$ ($N=12$) is bound before $11s$ ($N=11$) near $Z=310$, and it is the only inversion below $8g$. Both are proved with interval arithmetic at 640 bits, validated Taylor integration, Sturm comparison and an explicit tail lemma for the $144/s^3$ large-$s$ asymptote of the TF function. They concern the pure TF zero-energy model, the leading-order large-$Z$ mean field of [BFHS25], giving, to our knowledge, the first certified answer to the question of how large an atom must be before the Madelung rule fails inside that model. A table of 240 levels in double precision up to $N=30$ shows overlaps of consecutive groups for every $N$ from 11 to 29, a semiclassical law (with curvature parameter $\beta=1.032$, Derivation E2) predicts the first overlap at $N=11$, and along the path from the Tietz to the TF field the first overlap appears at $N=11$ to $16$. The Fermi-Amaldi $(Z-1)/Z$ rescaling [FA34] of the electron-electron part of the field keeps the orderings in a numerical test, moving every threshold by about $3/2$ in $Z$, whereas fields with a $-1/r$ tail reorder levels from $N=3$ to $7$, so the result is not a statement about real atoms; the subshell capacities remain an input. The certificate logic of Theorems A and B is also checked in Lean 4, with the analytic properties of the operator as named hypotheses.
+Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
+
+**Abstract.** In the Demkov-Ostrovsky (Tietz [Tie55]) field, one-electron levels with equal $N=n+l$ reach zero energy together [Per26a, Per26b]. Here we study the pure Thomas-Fermi (TF) field [Tho27, Fer27], where zero energy marks the onset of subshell filling. Theorem A proves that the zero-energy thresholds of all 30 levels with $N\le10$ follow the exact Madelung order. Theorem B proves that the first break is the single transposition $7h$ ($N=12$) before $11s$ ($N=11$) near $Z=310$, and that this inversion is unique below $8g$. Both proofs use 640-bit interval arithmetic, validated Taylor integration, Sturm comparison, and an explicit $144/s^3$ tail lemma, providing a certified finite-$Z$ answer inside the leading-order one-body TF mean field [BFHS25]. A 240-level double-precision table through $N=30$ shows overlaps for all $11\le N\le29$, matching a semiclassical law ($\beta=1.032$, Derivation E2) and the Tietz-to-TF path ($N=11$ to $16$). Fermi-Amaldi $(Z-1)/Z$ rescaling [FA34] preserves the orderings numerically, whereas $-1/r$ tails reorder levels from $N=3$ to $7$; the results apply strictly to the pure TF model rather than real atoms, with subshell capacities as input. A companion Lean 4 development verifies the finite bracket logic of Theorems A and B with the analytic operator properties entered as named hypotheses.
 
 **Keywords.** Madelung rule; Thomas-Fermi equation; zero-energy threshold; interval arithmetic; Sturm comparison; computer-assisted proof.
 
-*Version 1.2.0, 2026-12-14. DOI: https://doi.org/10.5281/zenodo.24542256 (concept DOI).*
+*Version 1.3, 2026-12-20. DOI: https://doi.org/10.5281/zenodo.24542256 (concept DOI).*
 
 ```{=latex}
 \begingroup\small
@@ -26,6 +28,7 @@ This work is licensed under the Creative Commons Attribution 4.0 International L
 
 ```{=latex}
 \newtheorem{proposition}{Proposition}
+\floatplacement{figure}{H}
 ```
 
 # Introduction {#sec.intro}
@@ -46,7 +49,7 @@ Bjerg, Fournais, Hearnshaw and Solovej [BFHS25] prove that for the non-relativis
 
 Bjerg and Solovej [BS24] study the Schrödinger operators of large neutral atoms with the Thomas-Fermi mean-field potential and prove that, along any sequence of nuclear charges tending to infinity, they converge in the strong resolvent sense exactly when a universal constant times $Z^{1/3}$ converges modulo 1, which they read as a periodicity of large atoms. Their result concerns the limit $Z\to\infty$ and, by its abstract, gives no thresholds at finite $Z$; ours are certified thresholds at finite $Z$ of the one-body zero-energy operator with the TF field. Latter [Lat55] solved the Schrödinger equation in the TF and TF-Dirac [Dir30] potentials for the levels $1s$ to $7d$, with a potential modified to have the asymptotics of a unit charge; Senatore and March [SM85] give WKB eigenvalues in the TF potential at large $Z$, and ten Hoor [tH86] studies first-appearance values of subshells in TF theory. The Abrahamson values are $\lceil(2l+1)^3/6\rceil$ (his abstract gives the formula $Z_1(l)>(2l+1)^3/6$); for $l=4,5,6$ they lie 9, 7 and 5 percent below our certified first $g$, $h$ and $i$ ($134.29$, $238.28$, $385.49$), so they are not exact-field thresholds. Latter [Lat55] stops at $7d$, and Abrahamson [Abr71] and ten Hoor [tH86] give first appearances per $l$, not per subshell, so by their abstracts the tables of these three works do not reach the pair $7h$ and $11s$. Liverts and Nevo Dinur [LND12] study zero-energy coupling thresholds of the potentials $-\beta e^{-r}r^{\gamma}$ and find levels that reorder or appear together as $\gamma$ or $\beta$ varies, a related threshold-order study that does not treat the TF field. We did not see the tables of [Lat55, Abr71, SM85, tH86], and they may contain numbers close to ours. Numbers for the lowest levels, for the first $g$, $h$ and $i$ subshells, and the leading-order law may therefore already exist, and our values for them should be read as a certified, higher-precision version, not as first values.
 
-What we find in none of the sources we could access, and what we claim, is (a) interval-arithmetic brackets of the zero-energy thresholds of all subshells with $n+l\le 12$ in the exact TF field (Table C), (b) a proof that groups 1 to 10 do not overlap their successors and that $11s$ is certified above $7h$ (Theorem B(i), (ii)), and (c) the uniqueness statement that $(11s,7h)$ is the only inversion among all levels below $8g$ (Theorem B(iii)), so that the first breaking pair is $11s$ and $7h$ at $Z$ between 309 and 313. Novelty rests on the certified proof and on this uniqueness, not on the numbers being unseen. The Tietz-type derivation of Klechkovskii is exactly $n+l$ by construction and does not apply to the exact TF field; the works that use the exact field, as far as we could read, do not state a pair of subshells that is out of order. We do not claim that the $n+l$ rule fails in the TF atom in general: [BFHS25] and [Bel17] already point that way at large $Z$; our new content is the certified first failure.
+The paper establishes three certified results in the exact pure TF field: (a) interval-arithmetic brackets for the zero-energy thresholds of all 42 subshells with $n+l\le 12$ (Table C); (b) a proof that groups 1 to 10 do not overlap their successors and that $G(7h)<G(11s)$ (Theorem B(i) and (ii)); and (c) uniqueness of the inversion $(11s,7h)$ among all levels below $8g$ (Theorem B(iii)), locating the first break between $Z=309$ and $Z=313$. Because [Lat55, Abr71, SM85, tH86] were read from abstracts and reference lists only, raw numerical values for lower levels may already appear in those tables; the contribution here is the certified enclosure and uniqueness proof, complementing the asymptotic results of [BFHS25] and [Bel17].
 
 **What we do not claim.** The theorems are about the pure TF zero-energy model: the one-body operator with the field given by the Thomas-Fermi function $\varphi_{\rm TF}$ (Section 2), in which a threshold is the coupling at which a level reaches zero energy. This is a leading-order, neutral, non-relativistic mean field, not a self-consistent atom: filling every negative level does not give $Z$ electrons. A value such as $Z=310$ is far beyond any physical atom. We make no claim about real atoms or about corrected mean fields (exchange, Scott and relativistic terms, or the $-1/r$ tail of Latter [Lat55]). The decisive margins are small, 0.8 percent in the coupling between $7h$ and $11s$ and $4.4\times10^{-3}$ between groups 10 and 11, and we claim no robustness of them under such corrections: Remark I shows numerically that fields with a $-1/r$ tail reorder levels at much smaller $N$. We do not derive the subshell capacities $2(2l+1)$; the factor 2 and the factor $2l+1$ are put in by hand. Our statements are about the single function $\varphi_{\rm TF}$.
 
@@ -283,7 +286,7 @@ certificate: code/cor_c_z_ranges.log, code/tf_overlap_certificate_N12.log
 Figure 2 has two panels side by side. Panel a plots the threshold G, from about 55 to 105 on the vertical axis, for the levels of groups 10, 11 and 12 on the horizontal axis, with one coloured dot per level, coloured by l from 0 to 5. Within each group the dot for l equal to 0 is highest and the dot for l equal to 5 or 4 is lowest. The lowest dots of group 12 sit at about 81 and 82, close to the highest dot of group 11, which is also near 81 to 82. A dashed box spans groups 11 and 12 and the heights from about 80.2 to 83.3; it takes in the top dot of group 11 and the two lowest dots of group 12, the three levels that panel b shows. Panel b zooms into these heights, with the threshold from about 80.2 to 83.3 on the vertical axis. Three points appear from left to right and from low to high: 7h at 80.933 to 80.949, 11s at 81.587 to 81.603, and 8g at 82.381 to 82.397, each labelled with its certified bracket. The brackets do not touch, and the panel states the order 7h below 11s below 8g.
 -->
 
-**Table C.** Certified intervals of $Z_{\rm first}$ for the subshells with $N\le12$ (levels $7i$ and $8h$ of group 13 give $[385.49,385.61]$ and $[393.17,393.30]$). Figure 3 plots these intervals.
+Table C lists the certified $Z_{\rm first}$ intervals for all 42 subshells with $N\le12$ (the two group-13 levels $7i$ and $8h$ certified for Theorem B(iii) give $[385.49,385.61]$ and $[393.17,393.30]$).
 
 | Group $N$ | $Z_{\rm first}$ interval of each subshell, in order within the group |
 |----|----------------------------|
@@ -299,6 +302,14 @@ Figure 2 has two panels side by side. Panel a plots the threshold G, from about 
 | 10 | 6g: [183.55, 183.62]; 7f: [189.99, 190.06]; 8d: [199.92, 199.99]; 9p: [214.71, 214.78]; 10s: [236.65, 236.73] |
 | 11 | 6h: [238.28, 238.36]; 7g: [244.14, 244.23]; 8f: [253.20, 253.28]; 9d: [266.45, 266.54]; 10p: [285.45, 285.55]; 11s: [312.76, 312.86] |
 | 12 | 7h: [309.01, 309.11]; 8g: [317.34, 317.44]; 9f: [329.48, 329.59]; 10d: [346.58, 346.70]; 11p: [370.38, 370.50]; 12s: [403.67, 403.80] |
+
+: Certified intervals of $Z_{\rm first}$ for the 42 subshells with $N\le12$.
+
+```{=latex}
+\newpage
+```
+
+Across groups 1 through 10 the inter-group gap narrows steadily, and in group 12 the level $7h$ ($[309.01,309.11]$) falls below $11s$ ($[312.76,312.86]$). These certified intervals are plotted in Figure 3 across all twelve groups, together with an expanded view of the break region between $Z=300$ and $Z=320$.
 
 ![Intervals of $Z$ at which each subshell first fills, for $n+l\le 12$. (a) All twelve groups. (b) Zoom on the first break: $7h$ fills before $11s$, with the break between $Z=309$ and $Z=313$. The certified intervals are narrower than the plotted marks.](figures/fig3.pdf)
 
@@ -408,6 +419,12 @@ Figure 4 is a scatter plot with two straight lines. The horizontal axis is 1 ove
 
 **Remark I (numerical, model dependence).** The orderings of Theorems A and B concern the one-body operator with the pure TF field, whose zero-energy threshold is the first filling. The same orderings are obtained when the levels are filled by orbital energy at the actual $Z$ (aufbau with capacities $2(2l+1)$, no self-consistency): the filling $Z$ of $7h$, $11s$, $8g$ is $310$, $314$, $318$, the order of the thresholds. The statement is specific to this field. Rescaling the electron-electron part of the field by $(Z-1)/Z$ (the Fermi-Amaldi correction [FA34], without tail) moves every threshold by about $3/2$ in $Z$ (one or two in integer $Z$; for example $10s$ moves from 237 to 239, $7h$ from 310 to 311) and changes no order. Fields with the physical $-1/r$ tail (the Latter cutoff, the Fermi-Amaldi rescaled field with its tail, and the interpolation between the Latter field and the pure TF field) bind every level, so zero energy is no longer a threshold; filling by orbital energy then reorders levels already at small tail strength (the full Latter tail puts $4p$ (at $Z=21$) before $3d$, the first failure, at $N=5$; the Fermi-Amaldi rescaled field with its tail first fails at $N=7$, with $5d$ at $Z=57$ before $4f$ at 61; the weak tails ($0.1$ and $0.25$ of the Latter strength) fail at $N=3$) and moves $11s$ ahead of $7h$ (at $Z$ between about 230 and 290). We therefore claim no robustness of the 0.8 percent and 0.44 percent margins under such corrections, and the result must not be read as a statement about real atoms or about corrected mean fields. The test is numerical, in double precision, for neutral atoms without self-consistency, relativistic or Scott terms. Exchange (the Thomas-Fermi-Dirac field [Dir30]) was not tested. The code, its log and the crossing test are in the archive (Code and data availability).
 
+# Concluding remarks {#sec.concluding-remarks}
+
+Within the pure one-body zero-energy Thomas-Fermi operator, Theorems A and B establish exact Madelung order across all 30 subshells with $N\le10$ and identify $(11s,7h)$ near $Z=310$ as the unique first inversion among all levels below $8g$. The 640-bit interval enclosures, validated Taylor stepping, Sturm comparison, and $144/s^3$ tail bound give a concrete finite-$Z$ counterpart inside this model to the large-$Z$ deviation established by [BFHS25].
+
+The decisive coupling margins are narrow ($0.8$ percent between $7h$ and $11s$, and $0.44$ percent between groups 10 and 11), and Remark I shows numerically that adding a physical $-1/r$ tail reorders levels already at $N=3$ to $7$. The theorems therefore describe the pure Thomas-Fermi operator rather than real atoms or corrected mean fields, with subshell capacities taken as input. Because [Lat55, Abr71, SM85, tH86] were consulted via abstracts and reference lists only, the contribution rests on the certified enclosures and uniqueness proof rather than on claiming unseen raw values.
+
 # Machine-checked Lean 4 verification {#sec.lean4 .unnumbered}
 
 The archive holds a Lean 4 development (Lean v4.36.0, core library only, no Mathlib) of the certificate logic behind Theorems A and B. It contains no unproved statement and no compiled-code evaluation in proofs, and every module passes the independent kernel checker of Lean. The thresholds are elements of an abstract ordered commutative ring, so no real analysis is formalized; the properties of the Thomas-Fermi operator enter as named hypotheses (below).
@@ -436,7 +453,7 @@ Claude Opus 5.5 and Claude Sonnet 5.5 (Anthropic) were used in November and Dece
 
 [Cal67] F. Calogero, *Variable Phase Approach to Potential Scattering*, Academic Press (1967).
 
-[Cla26] Claude (Anthropic), "The first break of the n+l rule in the Thomas-Fermi atom, and a tail correction to the s-state thresholds", version 1.0.1, Zenodo (11 December 2026), https://doi.org/10.5281/zenodo.25075867, code https://github.com/tarab-ai/cp-thomas-fermi-first-break.
+[Cla26] Claude, "The first break of the n+l rule in the Thomas-Fermi atom, and a tail correction to the s-state thresholds", version 1.0.1, Zenodo (11 December 2026), https://doi.org/10.5281/zenodo.25075867, code https://github.com/tarab-ai/cp-thomas-fermi-first-break.
 
 [CM50] C. A. Coulson and N. H. March, "Momenta in atoms using the Thomas-Fermi method", Proc. Phys. Soc. A 63, 367-374 (1950). https://doi.org/10.1088/0370-1298/63/4/306
 
@@ -448,9 +465,9 @@ Claude Opus 5.5 and Claude Sonnet 5.5 (Anthropic) were used in November and Dece
 
 [Fer27] E. Fermi, "Un metodo statistico per la determinazione di alcune proprietà dell'atomo", Rend. Accad. Naz. Lincei 6, 602-607 (1927).
 
-[FA34] E. Fermi and E. Amaldi, "Le orbite $\infty$s degli elementi", Mem. Accad. Italia 6 (Fis.), 119-149 (1934) (no DOI; full text not consulted; checked against the reference lists of the J. Chem. Phys. paper, doi 10.1063/5.0166358, and of arXiv:physics/0511222).
+[FA34] E. Fermi and E. Amaldi, "Le orbite $\infty$s degli elementi", Mem. Accad. Italia 6 (Fis.), 119-149 (1934) (no DOI; full text not consulted).
 
-[Jan28] C. Janet, "La classification hélicoïdale des éléments chimiques", Imprimerie Départementale de l’Oise, Beauvais (1928) (no DOI; checked against the reference list of P. J. Stewart, Found. Chem. 12, 5-15 (2010), https://doi.org/10.1007/s10698-008-9062-5).
+[Jan28] C. Janet, "La classification hélicoïdale des éléments chimiques", Imprimerie Départementale de l'Oise, Beauvais (1928) (no DOI; catalogued in P. J. Stewart, Found. Chem. 12, 5-15 (2010)).
 
 [Joh17] F. Johansson, "Arb: efficient arbitrary-precision midpoint-radius interval arithmetic", IEEE Trans. Computers 66 (2017) 1281-1292, https://doi.org/10.1109/TC.2017.2690633.
 
@@ -491,6 +508,8 @@ Claude Opus 5.5 and Claude Sonnet 5.5 (Anthropic) were used in November and Dece
 [Won79] D. P. Wong, "Theoretical justification of Madelung's rule", J. Chem. Educ. 56, 714 (1979). https://doi.org/10.1021/ed056p714 (full text not consulted).
 
 # Version history {#sec.vh .unnumbered}
+
+**Version 1.3 (20 December 2026).** Editorial, bibliographic, and structural revisions. Added the canonical Page-1 author and ORCID line and tightened the abstract so that the version and DOI line appear on Page 1; replaced prior-art hedging with neutral attribution; added a Pandoc caption to Table C with bridging prose separating Table C and Figure 3; added a uniform Concluding remarks section; and cleaned the reference entries [Cla26], [FA34], and [Jan28]. No theorem, constant, bracket, or threshold changes.
 
 **Version 1.2.0 (12 December 2026).** A machine-checked Lean 4 development of the certificate logic behind Theorems A and B is added in the archive (Lean v4.36.0, core library only), with the section Machine-checked Lean 4 verification, which states what is checked and what enters as a named hypothesis. No theorem, constant or threshold changes. Editorial: front matter order Abstract, Keywords, Version line; upright operator names; table path from the repository root; connecting sentences around Figures 3 and 4. The statements are typeset as numbered lemmas, theorems, a corollary and propositions, each followed by machine-readable metadata that is not shown in the rendered paper (its id, its status, and for the certified results the certificate log it rests on). The semiclassical Proposition E2 is renamed Derivation E2, since it is derived at physics rigour and is not a theorem. The certificate scripts now print their wall-clock timings to standard error, so the logs hold only the mathematical output; the logs were regenerated with the same results. The run-time logs of the certificates and of the table to $N=30$ are archived; the table to $N=30$ was rerun for this version, its log records the machine and the software versions, and its values agree with the committed table. In Figure 2 the dashed box now spans groups 11 and 12, as the caption states. Correction: Derivation E2 asserted the error order $O(N^{-2}\log N)$ for the $s$ threshold law; the tail correction of the Thomas-Fermi field makes it of order $N^{-1-\sigma}$ with $\sigma=0.772$, as pointed out in [Cla26]. The statement now reads $o(1/N)$, Remark E2.1 explains the order and cites [Cla26], and the residual decay is reported as the fitted slope $-1.83$; no theorem, certified threshold or constant changes.
 
