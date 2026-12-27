@@ -1,22 +1,22 @@
-sandwich time 162s
-level 1 0 time 104s
-level 2 0 time 105s
-level 2 1 time 93s
-level 3 0 time 114s
-level 3 1 time 88s
-level 4 0 time 104s
-level 3 2 time 89s
-level 4 1 time 94s
-level 5 0 time 117s
-level 4 2 time 103s
-level 5 1 time 93s
-level 6 0 time 107s
-level 4 3 time 92s
-level 5 2 time 98s
-level 6 1 time 108s
-level 7 0 time 114s
-level 5 3 time 96s
-level 6 2 time 94s
-level 7 1 time 116s
-level 8 0 time 216s
-total time 2308s
+sandwich time 76s
+level 1 0 time 55s
+level 2 0 time 82s
+level 2 1 time 45s
+level 3 0 time 42s
+level 3 1 time 36s
+level 4 0 time 42s
+level 3 2 time 35s
+level 4 1 time 37s
+level 5 0 time 42s
+level 4 2 time 35s
+level 5 1 time 37s
+level 6 0 time 43s
+level 4 3 time 35s
+level 5 2 time 36s
+level 6 1 time 37s
+level 7 0 time 42s
+level 5 3 time 35s
+level 6 2 time 36s
+level 7 1 time 37s
+level 8 0 time 42s
+total time 910s

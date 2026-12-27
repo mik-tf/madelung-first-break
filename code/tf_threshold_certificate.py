@@ -221,12 +221,18 @@ def trajectory(sol, l, G, w0, mode, target=None, tS=None):
             hh = h
         # a priori box over [0, hh] (linear ODE, Gronwall type)
         Tb = st['T']
-        nu = iv.mpf(max(abs(a.a), abs(a.b), abs(b.a), abs(b.b)))   # upper ends of |a|, |b| (mp values)
-        c1 = 1 / Tb.a
-        c2 = 4 * L / (Tb.a ** 2) + 4 * Gi * st['Yb'].b
-        # upper end explicitly: Python max on intervals can silently keep 1 when the comparison is undecided
-        m = iv.mpf(max(mp.mpf(1), mp.mpf((c1 + c2).b)))
-        hb = iv.mpf(hh.b)
+        nu_b = max(abs(a).b, abs(b).b)   # exact ivmpf point interval >= max(|a|, |b|)
+        nu = iv.mpf([nu_b, nu_b])
+        assert nu.a >= abs(a).b and nu.a >= abs(b).b
+        c1 = iv.mpf(1) / Tb.a
+        c2 = iv.mpf(4) * iv.mpf(L) / (Tb.a ** 2) + iv.mpf(4) * Gi * st['Yb'].b
+        c_sum = c1 + c2
+        # Keep the 640-bit upper endpoint strictly in iv (never narrow through mp.mpf at 100 dps).
+        m_ub = c_sum.b
+        m = iv.mpf(1) if m_ub <= iv.mpf(1) else iv.mpf([m_ub, m_ub])
+        assert m.a >= iv.mpf(1).b and m.a >= c_sum.b
+        hb = iv.mpf([hh.b, hh.b])
+        assert hb.a >= hh.b
         # Gronwall: |x(tau)|_inf <= |x0|_inf e^(m tau) for x = (a, b), m a row-sum bound of the coefficient matrix
         rho = iv.exp(hb * m) - 1
         Ab = a + iv.mpf([-1, 1]) * rho * nu
